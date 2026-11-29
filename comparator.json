@@ -1,0 +1,10 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "ClaudesCycles.cube_hamiltonian_arc_decomposition_impossible_m2",
+    "ClaudesCycles.cube_hamiltonian_arc_decomposition_even"
+  ],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"]
+}

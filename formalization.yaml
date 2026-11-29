@@ -1,0 +1,70 @@
+version: "v0.4"
+project:
+  name: "Hamiltonian arc decompositions of the directed three-dimensional torus"
+  description: "The binary obstruction and constructions for even side length in Knuth's Claude's Cycles."
+  authors: ["Eonwoo Yoo (yooeonwoo)"]
+  responsible_maintainers: ["Eonwoo Yoo (yooeonwoo)"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C45", "05C20"]
+sources:
+  - title: "Claude's Cycles"
+    authors: ["Donald E. Knuth"]
+    type: "paper"
+    location: "https://cs.stanford.edu/~knuth/papers/claude-cycles.pdf"
+    relationship: "formalizes"
+    note: "Revision of 14 April 2026."
+  - title: "Graphes orientés indécomposables en circuits hamiltoniens"
+    authors: ["J. Aubert", "B. Schneider"]
+    type: "paper"
+    relationship: "formalizes"
+    note: "Journal of Combinatorial Theory, Series B 32 (1982), 347–349. The binary proof here enumerates the matchings independently."
+  - title: "Closed-form construction for even m"
+    authors: ["Ho Boon Suan"]
+    location: "https://cs.stanford.edu/~knuth/even_closed_form.c"
+    relationship: "formalizes"
+  - title: "A proof for the even closed-form rule in Claude's Cycles"
+    authors: ["GPT-5.4 Pro"]
+    location: "https://cs.stanford.edu/~knuth/even_closed_form_proof_final.pdf"
+    relationship: "formalizes"
+  - title: "Explicit even solutions"
+    location: "https://cs.stanford.edu/~knuth/even_solution.py"
+    relationship: "formalizes"
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/f606af160664c5a10952e9a957b100a1cd45bbeb/FormalConjectures/Paper/ClaudesCycles.lean"
+    relationship: "adapts"
+    note: "The five definitions and two theorem statements are reproduced from The Formal Conjectures Authors, copyright 2026, under Apache-2.0. The Lean proofs are original."
+automation:
+  methods:
+    - method: "agent"
+      models: ["gpt-6.2-astra"]
+      framework: "Lean 4, Mathlib and Orca"
+review:
+  status: "self-assessed"
+status:
+  scope: "Both compared theorems are proved. For sides 4 and 6, explicit cyclic numberings certify every arc. For every even side at least 8, Ho’s rule is verified by affine inequalities on all return-map excursions."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+alignment:
+  namespace: "ClaudesCycles"
+  statements:
+    - source: "Aubert and Schneider (1982), the binary torus"
+      lean: "ClaudesCycles.cube_hamiltonian_arc_decomposition_impossible_m2"
+      module: "Solution"
+      status: "proved"
+    - source: "Knuth (2026), final section, even side lengths greater than two"
+      lean: "ClaudesCycles.cube_hamiltonian_arc_decomposition_even"
+      module: "Solution"
+      status: "proved"
+
+fidelity:
+  divergences: >-
+    The binary proof classifies the nine perfect matchings and twenty-four ordered
+    partitions on each side of the cube. For sides four and six, Lean checks both
+    inverse laws of each cyclic numbering and its successor equation. For larger
+    even sides, the proof assigns an ordered key to every point of the return
+    fiber using the excursions in the cited proof. It verifies increase and
+    incoming uniqueness on cones that cover all half-widths and all pairs of
+    coordinates. Each cone has three arbitrary nonnegative integer parameters.
