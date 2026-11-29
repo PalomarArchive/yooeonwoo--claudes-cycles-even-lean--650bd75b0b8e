@@ -39,9 +39,31 @@ automation:
   methods:
     - method: "agent"
       models: ["gpt-6.2-astra"]
-      framework: "Lean 4, Mathlib and Orca"
+      framework: "Codex (Lean 4, Mathlib, and Orca)"
+      tool_setup: "Local Lean 4.35.0-rc2 / Mathlib toolchain, Lake Comparator, NanoDa, con-ron, and leanchecker."
+      prompting_notes: >-
+        Under human maintainer direction, the Codex agent (gpt-6.2-astra) read the cited papers
+        and pinned Formal Conjectures file and drafted the Lean 4 proof modules (the m = 2
+        matching obstruction, explicit cyclic numberings for m = 4 and m = 6, and the affine
+        return-map cone verification of Ho Boon Suan's closed-form construction for even m >= 8),
+        as well as Challenge/Solution packaging. The human maintainer (Eonwoo Yoo) selected the
+        target problem, supplied the pinned upstream statement specification and originality/axiom
+        constraints, and directed verification.
+  notes: >-
+    Proof modules were authored with Codex (gpt-6.2-astra) under human maintainer direction and
+    verified mechanically by the Lean 4 kernel, leanchecker, and Palomar Comparator across the
+    Lean, NanoDa, and con-ron kernels.
 review:
   status: "self-assessed"
+  reviewers:
+    - "Eonwoo Yoo (statement fidelity audit, originality audit, packaging, and mechanical verification)"
+  notes: >-
+    Self-assessed by the submitting maintainer (Eonwoo Yoo), who checked verbatim statement and
+    definition fidelity against FormalConjectures/Paper/ClaudesCycles.lean (commit
+    f606af160664c5a10952e9a957b100a1cd45bbeb), source originality (Mathlib-only imports),
+    zero-sorry completeness outside Challenge.lean, standard axioms only, and independent kernel
+    replay via lake build, leanchecker, and Palomar Comparator (Lean, NanoDa, and con-ron). No
+    independent human domain-expert mathematical referee has reviewed the proof.
 status:
   scope: "Both compared theorems are proved. For sides 4 and 6, explicit cyclic numberings certify every arc. For every even side at least 8, Ho’s rule is verified by affine inequalities on all return-map excursions."
   sorry_count: 0
